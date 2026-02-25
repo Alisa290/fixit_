@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(USER)
+  room  String?
+  phone String?
+  createdAt DateTime @default(now())
+
+  issues    Issue[]
+}
+
+
+model Issue {
+  id          String       @id @default(cuid())
+  category    String       // ประเภทงาน
+  description String
+  status      IssueStatus  @default(PENDING)
+  createdAt   DateTime     @default(now())
+
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum IssueStatus {
+  PENDING
+  IN_PROGRESS
+  DONE
+}
