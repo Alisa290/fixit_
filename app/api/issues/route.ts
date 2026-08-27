@@ -13,9 +13,8 @@ export async function POST(req: Request) {
 
   const issue = await prisma.issue.create({
     data: {
-      title: body.title,
+      category: body.title,
       description: body.description,
-      location: body.location,
       userId: session.user.id,
     },
   })

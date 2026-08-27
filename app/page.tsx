@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { signIn } from "next-auth/react"
+import { signIn, getSession } from "next-auth/react"
 import { useRouter } from "next/navigation"
 
 export default function LoginPage() {
@@ -23,13 +23,24 @@ export default function LoginPage() {
       redirect: false,
     })
 
+    if (res?.error) {
+      setLoading(false)
+      setError("อีเมลหรือรหัสผ่านไม่ถูกต้อง")
+      return
+    }
+
+    // ✅ ดึง session หลัง login
+    const session = await getSession()
     setLoading(false)
 
-    if (res?.error) {
-      setError("อีเมลหรือรหัสผ่านไม่ถูกต้อง")
+    // ✅ เช็ค role แล้ว redirect
+    if (session?.user?.role === "ADMIN") {
+      router.push("/admin")
     } else {
       router.push("/home")
     }
+
+    router.refresh()
   }
 
   return (

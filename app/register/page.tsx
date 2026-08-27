@@ -40,7 +40,7 @@ export default function RegisterPage() {
       setError(data.error || "สมัครไม่สำเร็จ")
     } else {
       alert("สมัครสมาชิกสำเร็จ 🎉")
-      router.push("/login")
+      router.push("/")
     }
   }
 

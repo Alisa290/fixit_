@@ -17,26 +17,20 @@ export const authOptions: NextAuthOptions = {
           return null
         }
 
-        // 🔍 หา user จาก database
         const user = await prisma.user.findUnique({
           where: { email: credentials.email },
         })
 
-        if (!user) {
-          return null
-        }
+        if (!user) return null
 
-        // 🔐 ตรวจรหัสผ่าน
         const isValid = await bcrypt.compare(
           credentials.password,
           user.password
         )
 
-        if (!isValid) {
-          return null
-        }
+        if (!isValid) return null
 
-        // ✅ ส่งข้อมูล user กลับไปสร้าง session
+        // ✅ ส่ง role กลับไปด้วย
         return {
           id: user.id,
           name: user.name,
@@ -54,8 +48,8 @@ export const authOptions: NextAuthOptions = {
   callbacks: {
     async jwt({ token, user }) {
       if (user) {
-        token.role = user.role
         token.id = user.id
+        token.role = user.role
       }
       return token
     },
@@ -67,10 +61,15 @@ export const authOptions: NextAuthOptions = {
       }
       return session
     },
+
+    // ✅ ตรงนี้สำคัญมาก (กำหนด redirect ตาม role)
+    async redirect({ url, baseUrl }) {
+      return baseUrl
+    },
   },
 
   pages: {
-    signIn: "/api/auth/signin",
+    signIn: "/login", // 🔥 แนะนำให้มีหน้า login จริง ๆ
   },
 
   secret: process.env.NEXTAUTH_SECRET,

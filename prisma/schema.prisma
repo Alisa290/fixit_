@@ -25,7 +25,9 @@ model Issue {
   id          String       @id @default(cuid())
   category    String       // ประเภทงาน
   description String
+  image       String?
   status      IssueStatus  @default(PENDING)
+  adminNote   String?
   createdAt   DateTime     @default(now())
 
   userId      String
@@ -41,4 +43,5 @@ enum IssueStatus {
   PENDING
   IN_PROGRESS
   DONE
+  CANCELLED
 }

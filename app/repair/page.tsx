@@ -50,9 +50,9 @@ export default function RepairPage() {
               className="w-full border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
             >
               <option value="">-- เลือกประเภทงาน --</option>
-              <option value="ไฟฟ้า">งานประปา/สุขาภิบาล</option>
-              <option value="ประปา">งานไฟฟ้า</option>
-              <option value="แอร์">งานอาคารสถานที่</option>
+              <option value="งานประปา/สุขาภิบาล">งานประปา/สุขาภิบาล</option>
+              <option value="งานไฟฟ้า">งานไฟฟ้า</option>
+              <option value="งานอาคารสถานที่">งานอาคารสถานที่</option>
               <option value="อื่น ๆ">อื่น ๆ</option>
             </select>
           </div>
